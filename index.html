@@ -421,7 +421,15 @@
   window.addEventListener('click', (e) => { placeBlock(); });
   window.addEventListener('touchstart', (e) => { placeBlock(); e.preventDefault(); }, {passive:false});
   window.addEventListener('keydown', (e) => { if (e.code === 'Space') { e.preventDefault(); placeBlock(); } if (e.key.toLowerCase() === 'e') { cheatMode = !cheatMode; console.log('Cheat:', cheatMode); } });
-  restartButton.addEventListener('click', () => { resetGame(); });
+  restartButton.addEventListener("click", () => {
+  resetGame();
+});
+
+restartButton.addEventListener("touchstart", (e) => {
+  e.preventDefault(); // Verhindert, dass der Touch-Event z.B. als Klick mehrfach feuert
+  resetGame();
+});
+
 
   function loop(ts) {
     const dt = Math.min(40, ts - lastTime) / 1000;
